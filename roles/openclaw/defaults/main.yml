@@ -4,6 +4,12 @@
 # CI testing mode - skips tasks that require systemd, Docker-in-Docker, or kernel access
 ci_test: false
 
+# Feature flags
+install_vimrc: false     # Deploy global /etc/vim/vimrc.local
+install_docker: false    # Install Docker and configure daemon
+install_fail2ban: false  # Install and configure fail2ban for SSH protection
+install_ufw: false       # Install and configure UFW firewall
+
 # Tailscale settings
 # WARNING: Tasks using tailscale_authkey MUST set no_log: true to prevent credential exposure
 tailscale_enabled: false  # Set to true to install and configure Tailscale
