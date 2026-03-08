@@ -14,8 +14,8 @@
 
     - name: Detect operating system
       ansible.builtin.set_fact:
-        is_linux: "{{ ansible_os_family == 'Debian' }}"
-        is_debian: "{{ ansible_distribution in ['Debian', 'Ubuntu'] }}"
+        is_linux: "{{ ansible_facts['os_family'] == 'Debian' }}"
+        is_debian: "{{ ansible_facts['distribution'] in ['Debian', 'Ubuntu'] }}"
 
     - name: Fail on unsupported macOS
       ansible.builtin.fail:
@@ -23,13 +23,13 @@
           macOS bare-metal support has been deprecated and disabled.
           Please use a Linux VM or container instead.
           See README.md for details.
-      when: ansible_os_family == 'Darwin'
+      when: ansible_facts['os_family'] == 'Darwin'
 
     - name: Display detected OS
       ansible.builtin.debug:
         msg: |
-          Detected OS: {{ ansible_distribution }} {{ ansible_distribution_version }}
-          OS Family: {{ ansible_os_family }}
+          Detected OS: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+          OS Family: {{ ansible_facts['os_family'] }}
           Linux (Debian/Ubuntu): {{ is_debian }}
 
     - name: Update apt cache and upgrade all packages (Debian/Ubuntu)
