@@ -1,11 +1,7 @@
 ---
 - name: Install OpenClaw with Docker and UFW firewall
-  hosts: localhost
-  connection: local
+  hosts: all
   become: true
-
-  vars:
-    ansible_python_interpreter: /usr/bin/python3
 
   environment:
     TERM: xterm-256color
